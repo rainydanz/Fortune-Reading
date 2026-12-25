@@ -4,106 +4,109 @@
  * Usage: node generate_report.js --subject "Name" --dob "01 Jan 2000" --tob "0800"
  *        --location "City, Country" --sex "Male" --output "/path/to/out.docx" --data '{...}'
  *
+ * "pillars" comes from calc_pillars.js. The example is the chart for 01 Jan 2000, 0800,
+ * Singapore, Male.
+ *
  * --data JSON schema:
  * {
  *   "pillars": {
- *     "hour":  { "chinese": "乙酉", "romanized": "Yi You",  "element": "Yin Wood",  "animal": "Rooster", "note": "Inner self / late life" },
- *     "day":   { "chinese": "甲戌", "romanized": "Jia Xu",  "element": "Yang Wood",  "animal": "Dog",    "note": "Identity / spouse palace" },
- *     "month": { "chinese": "丙子", "romanized": "Bing Zi", "element": "Yang Fire",  "animal": "Rat",    "note": "Career / parents" },
- *     "year":  { "chinese": "庚午", "romanized": "Geng Wu", "element": "Yang Metal", "animal": "Horse",  "note": "Ancestry / social image" }
+ *     "hour":  { "chinese": "丙辰", "romanized": "Bing Chen", "element": "Yang Fire", "animal": "Dragon", "note": "Inner self / late life" },
+ *     "day":   { "chinese": "戊午", "romanized": "Wu Wu", "element": "Yang Earth", "animal": "Horse", "note": "Identity / spouse palace" },
+ *     "month": { "chinese": "丙子", "romanized": "Bing Zi", "element": "Yang Fire", "animal": "Rat", "note": "Career / parents" },
+ *     "year":  { "chinese": "己卯", "romanized": "Ji Mao", "element": "Yin Earth", "animal": "Rabbit", "note": "Ancestry / social image" }
  *   },
  *   "dayMaster": {
- *     "stem": "Jia Wood (甲木)", "polarity": "Yang", "archetype": "The Great Oak",
- *     "summary": "Upright, principled, growth-oriented, ambitious, natural leader, can be inflexible"
+ *     "stem": "Wu Earth (戊土)", "polarity": "Yang", "archetype": "The Mountain",
+ *     "summary": "Stable, reliable, protective, patient, can be stubborn"
  *   },
  *   "elements": [
- *     { "name": "Wood 木", "count": 3, "strength": "Dominant", "bar": "████████░░" },
- *     { "name": "Fire 火", "count": 2, "strength": "Present",  "bar": "██████░░░░" },
- *     { "name": "Earth 土","count": 1, "strength": "Weak",     "bar": "███░░░░░░░" },
- *     { "name": "Metal 金","count": 2, "strength": "Present",  "bar": "██████░░░░" },
+ *     { "name": "Wood 木", "count": 1, "strength": "Weak",     "bar": "███░░░░░░░" },
+ *     { "name": "Fire 火", "count": 3, "strength": "Dominant", "bar": "████████░░" },
+ *     { "name": "Earth 土","count": 3, "strength": "Dominant", "bar": "████████░░" },
+ *     { "name": "Metal 金","count": 0, "strength": "Absent",   "bar": "░░░░░░░░░░" },
  *     { "name": "Water 水","count": 1, "strength": "Weak",     "bar": "███░░░░░░░" }
  *   ],
- *   "favourable":   ["Fire — activates output and wealth indirectly", "Earth — direct wealth element"],
- *   "unfavourable": ["Excess Wood — amplifies stubbornness", "Heavy Metal — stifles expression"],
+ *   "favourable":   ["Metal: output element, releases excess Earth", "Water: direct wealth element"],
+ *   "unfavourable": ["Excess Earth: amplifies stubbornness", "Heavy Fire: feeds more Earth"],
  *   "career": {
  *     "archetype": "The Strategist-Creator",
  *     "archetypeNote": "Leadership, advisory, strategy, high-visibility roles",
  *     "strengths": ["Strategic vision — sees the long arc others miss", "..."],
  *     "blindSpots": ["Rigidity once a course is decided", "..."],
- *     "currentPillarCareer": ["Geng Metal (Officer Star) pressing down ...", "..."]
+ *     "currentPillarCareer": ["Jia Wood (Officer Star) pressing on Wu Earth ...", "..."]
  *   },
  *   "wealth": {
  *     "pattern": "Output → Income",
  *     "patternNote": "Wealth earned through creation and expertise, not passive speculation",
  *     "behaviours": ["Accumulates through high-value projects ...", "..."],
  *     "windows": [
- *       { "year": "2025 (Yi Si — Wood Snake)", "bullets": ["Snake carries Fire ...", "..."] },
- *       { "year": "2026 (Bing Wu — Fire Horse)", "bullets": ["Direct Fire year ...", "..."] },
+ *       { "year": "2025 (Yi Si — Wood Snake)", "bullets": ["Yi Wood (Officer Star) over a Fire branch ...", "..."] },
+ *       { "year": "2026 (Bing Wu — Fire Horse)", "bullets": ["Direct Fire year, Resource Star at its strongest ...", "..."] },
  *       { "year": "2027 (Ding Wei — Fire Goat)", "bullets": ["Consolidation ...", "..."] }
  *     ],
  *     "keyYearHighlight": { "title": "2026 — Key Action Year", "body": "This is your window...", "note": "Prepare in 2025." }
  *   },
  *   "relationships": {
- *     "spousePalace": "Dog (戌)",
- *     "spousePalaceDesc": "Xu: Loyal, Devoted, Protective",
- *     "spousePalaceNote": "Steadfast loyalty, warmth, protectiveness, idealism in love",
+ *     "spousePalace": "Horse (午)",
+ *     "spousePalaceDesc": "Wu: Warm, Lively, Independent",
+ *     "spousePalaceNote": "Warmth, energy, openness, a need for freedom in love",
  *     "spouseBullets": ["You take relationships seriously ...", "..."],
- *     "hourPillarRelationships": ["Yi Wood (vine) over You (Rooster) creates internal tension ...", "..."],
- *     "guidanceBullets": ["Strongest compatibility with Earth or Water energy partners ...", "..."]
+ *     "hourPillarRelationships": ["Bing Fire (sun) over Chen (Dragon) feeds Earth ...", "..."],
+ *     "guidanceBullets": ["Strongest compatibility with Metal or Water energy partners ...", "..."]
  *   },
  *   "health": {
  *     "organs": [
- *       { "element": "Wood (dominant)", "organs": "Liver, gallbladder, eyes, tendons", "watchFor": "Stress-related liver strain, eye fatigue ...", "color": "EAF3DE", "textColor": "27500A" },
+ *       { "element": "Fire (dominant)", "organs": "Heart, small intestine, circulation", "watchFor": "Overheating, restless sleep ...", "color": "EAF3DE", "textColor": "27500A" },
  *       { "element": "Water (weak)",    "organs": "Kidneys, bladder, bones",           "watchFor": "Adrenal depletion from overwork ...",          "color": "E6F1FB", "textColor": "185FA5" },
- *       { "element": "Earth (weak)",    "organs": "Spleen, stomach, digestive system", "watchFor": "Digestive sensitivity under stress ...",          "color": "FDF6E3", "textColor": "854F0B" }
+ *       { "element": "Earth (dominant)", "organs": "Spleen, stomach, digestive system", "watchFor": "Digestive sensitivity under stress ...",          "color": "FDF6E3", "textColor": "854F0B" }
  *     ],
- *     "guidance": ["Prioritise liver care during Metal-heavy years ...", "..."]
+ *     "guidance": ["Prioritise rest during Fire-heavy years ...", "..."]
  *   },
  *   "luckPillars": [
- *     { "age": "Age 1–10",    "pillar": "Ding Hai (丁亥)", "desc": "Fire Pig",    "quality": "Foundation",                      "color": "EAF3DE", "current": false },
- *     { "age": "Age 11–20",   "pillar": "Wu Zi (戊子)",   "desc": "Earth Rat",   "quality": "Growth",                          "color": "E8EFF7", "current": false },
- *     { "age": "Age 21–30",   "pillar": "Ji Chou (己丑)", "desc": "Earth Ox",    "quality": "Consolidation",                   "color": "FDF6E3", "current": false },
- *     { "age": "Age 31–40 ★", "pillar": "Geng Yin (庚寅)","desc": "Metal Tiger", "quality": "CURRENT — Authority & Disruption","color": "D6E4F0", "current": true  },
- *     { "age": "Age 41–50",   "pillar": "Xin Mao (辛卯)", "desc": "Metal Rabbit","quality": "Refinement & Harvest",            "color": "FDF6E3", "current": false },
- *     { "age": "Age 51–60",   "pillar": "Ren Chen (壬辰)","desc": "Water Dragon","quality": "Expansion & Legacy",              "color": "E8EFF7", "current": false },
- *     { "age": "Age 61–70",   "pillar": "Gui Si (癸巳)",  "desc": "Water Snake", "quality": "Wisdom & Completion",             "color": "EAF3DE", "current": false }
+ *     { "age": "Age 8–18", "pillar": "Yi Hai (乙亥)", "desc": "Wood Pig", "quality": "Foundation", "color": "EAF3DE", "current": false },
+ *     { "age": "Age 18–28 ★", "pillar": "Jia Xu (甲戌)", "desc": "Wood Dog", "quality": "CURRENT: Authority & Pressure", "color": "D6E4F0", "current": true },
+ *     { "age": "Age 28–38", "pillar": "Gui You (癸酉)", "desc": "Water Rooster", "quality": "Growth", "color": "FDF6E3", "current": false },
+ *     { "age": "Age 38–48", "pillar": "Ren Shen (壬申)", "desc": "Water Monkey", "quality": "Expansion", "color": "E8EFF7", "current": false },
+ *     { "age": "Age 48–58", "pillar": "Xin Wei (辛未)", "desc": "Metal Goat", "quality": "Refinement & Harvest", "color": "FDF6E3", "current": false },
+ *     { "age": "Age 58–68", "pillar": "Geng Wu (庚午)", "desc": "Metal Horse", "quality": "Expression", "color": "E8EFF7", "current": false },
+ *     { "age": "Age 68–78", "pillar": "Ji Si (己巳)", "desc": "Earth Snake", "quality": "Wisdom & Completion", "color": "EAF3DE", "current": false }
  *   ],
  *   "currentPillarDetail": {
- *     "title": "Geng Yin (庚寅), Age 31–40",
- *     "bullets": ["Geng (庚) — Yang Metal — is your Direct Officer Star ...", "..."],
+ *     "title": "Jia Xu (甲戌), Age 18–28",
+ *     "bullets": ["Jia (甲), Yang Wood, is your Seven Killings (Officer) Star ...", "..."],
  *     "highlight": { "title": "Strategic Imperative", "body": "Build credibility ...", "note": "Do not mistake constraint for permanent limitation." }
  *   },
  *   "nextPillarPreview": {
- *     "title": "Xin Mao (辛卯), Age 41–50",
- *     "body": "Xin Metal (Yin Metal) over Mao (Rabbit, pure Wood). This pillar softens officer energy..."
+ *     "title": "Gui You (癸酉), Age 28–38",
+ *     "body": "Gui Water (Yin Water) over You (Rooster, pure Metal). This pillar brings wealth and output energy..."
  *   },
  *   "annualOutlook": [
  *     {
  *       "year": "2025 — Yi Si (乙巳), Wood Snake",
- *       "bullets": ["Yi Wood year — same element as Hour Pillar stem ...", "..."]
+ *       "bullets": ["Yi Wood year: Direct Officer Star ...", "..."]
  *     },
  *     {
  *       "year": "2026 — Bing Wu (丙午), Fire Horse",
- *       "bullets": ["Bing Fire year — Output Star at its most direct ...", "..."],
+ *       "bullets": ["Bing Fire year: same stem as the Hour and Month Pillars ...", "..."],
  *       "highlight": { "title": "2026 — Key Action Year", "body": "This is your window ...", "note": "Prepare in 2025." }
  *     },
  *     {
  *       "year": "2027 — Ding Wei (丁未), Fire Goat",
- *       "bullets": ["Ding Fire (Yin Fire) — softer sustained output ...", "..."]
+ *       "bullets": ["Ding Fire (Yin Fire): softer, sustained support ...", "..."]
  *     }
  *   ],
  *   "summary": {
- *     "whoYouAre": "You are a Jia Wood — a builder ...",
- *     "decadeParagraph": "The 30s are your crucible ...",
+ *     "whoYouAre": "You are a Wu Earth, a mountain ...",
+ *     "decadeParagraph": "The 20s are your proving ground ...",
  *     "strategicPriorities": [
  *       { "domain": "Career",          "priority": "Position for authority ..." },
  *       { "domain": "Wealth",          "priority": "Build through output ..." },
  *       { "domain": "Relationships",   "priority": "Invest in depth over breadth ..." },
- *       { "domain": "Health",          "priority": "Liver and nervous system ..." },
- *       { "domain": "Personal Growth", "priority": "Learning to bend without breaking ..." }
+ *       { "domain": "Health",          "priority": "Heart and digestion ..." },
+ *       { "domain": "Personal Growth", "priority": "Learning to move before you are certain ..." }
  *     ],
  *     "closingReflection": "BaZi does not predict a fixed fate ...",
- *     "closingMantra": "Favour Fire. Build in Earth. Rest with Water. And do not let Metal make you brittle."
+ *     "closingMantra": "Shape with Metal. Flow with Water. And do not let Fire harden the Earth."
  *   }
  * }
  */
@@ -495,7 +498,7 @@ const doc = new Document({
 
       // ── S7: LUCK PILLARS ───────────────────────────────────────────────
       h1("7. Ten-Year Luck Pillars (大運)"),
-      body(`For a ${sex} born on a ${D.dayMaster?.polarity || ''} day, luck pillars run in the corresponding direction. Each pillar governs approximately 10 years, introducing a distinct environmental energy that interacts with your natal chart.`),
+      body(`For a ${sex} born in a ${(D.pillars?.year?.element || '').split(' ')[0]} year, luck pillars run in the corresponding direction. Each pillar governs approximately 10 years, introducing a distinct environmental energy that interacts with your natal chart.`),
       ...sp(1),
       luckPillarsTable(D.luckPillars || []),
       ...sp(1),

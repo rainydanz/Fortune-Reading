@@ -20,10 +20,11 @@ A `.docx` report with nine sections:
 
 ## How it works
 
-The skill splits the work in two:
+The skill splits the work in three:
 
-- **The language model** computes the Four Pillars and writes all the interpretive content.
-- **`scripts/generate_report.js`** is purely a formatter — it takes the pre-computed strings and renders the styled `.docx`. It does no astrology and no calculation of its own.
+- **`scripts/calc_pillars.js`** computes the Four Pillars and the luck pillar direction, start age and sequence.
+- **The language model** counts the elements and writes all the interpretive content.
+- **`scripts/generate_report.js`** is purely a formatter. It takes the prepared strings and renders the styled `.docx`.
 
 ## Requirements
 
@@ -55,11 +56,19 @@ The skill triggers on phrases like *fortune reading*, *bazi reading*, *four pill
 
 This skill is built for reflection and entertainment, and it has real technical limitations you should understand before relying on any output:
 
-- **The chart is computed by an AI model, not by deterministic code.** The Four Pillars, the day-pillar Jiazi cycle, the luck-pillar start age, and the element counts are all worked out by the language model following the instructions in `SKILL.md`. Language models can make arithmetic errors in exactly this kind of multi-step modular/calendar calculation. There is **no programmatic validation** of the chart.
-- **Month boundaries are approximate.** The skill uses approximate solar-term start dates (e.g. "~4 Feb"). True solar terms shift slightly from year to year. **Anyone born within a day or two of a month boundary may receive the wrong month pillar**, which then cascades into the element analysis and everything downstream.
-- **Some calculation tables are abbreviated.** The hour-stem and month-stem derivations point to "standard tables" rather than reproducing them in full, leaving the model to fill the gaps.
+- **The interpretation is written by an AI model.** The pillars and luck pillars come from code, but the element counts, chart strength and star mapping are worked out by the language model and can be wrong.
+- **Solar terms are calculated to within about 15 minutes.** The calculator warns when a birth falls within 30 minutes of a boundary, where the month pillar (and in early February the year pillar) should be checked against an almanac.
+- **Schools differ.** The day pillar changes at midnight, and births from 23:00 to 23:59 take the next day's hour stem. Clock time is used with no true-solar-time correction.
 
-**Bottom line:** verify the computed chart against a dedicated BaZi calculator before drawing conclusions, and treat the interpretation as a thinking tool rather than a precise forecast. If you want a deterministic chart, the pillar calculation could be reimplemented in `generate_report.js` — contributions welcome.
+**Correction:** the first release used a wrong day pillar anchor (1 Jan 2000 as 甲辰 instead of 戊午) and took the luck pillar direction from the day stem instead of the year stem. Reports made with it may have a wrong day pillar, hour stem or luck pillars and should be regenerated.
+
+**Bottom line:** verify the computed chart against a dedicated BaZi calculator before drawing conclusions, and treat the interpretation as a thinking tool rather than a precise forecast.
+
+## Tests
+
+```bash
+node --test tests/*.test.js
+```
 
 ## Disclaimer
 

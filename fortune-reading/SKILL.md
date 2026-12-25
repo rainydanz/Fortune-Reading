@@ -15,7 +15,7 @@ description: >
 
 Generates a comprehensive BaZi fortune report as a formatted .docx file from four inputs: date of birth, time of birth, birth location, and sex.
 
-> **Note on accuracy:** the Four Pillars in Step 1 are computed by the language model, not by deterministic code, and month boundaries use approximate solar-term dates. Treat the output as a reflective tool and verify the chart independently — especially for births within a day or two of a solar-term boundary. See the project README for the full limitations and disclaimer.
+> **Note on accuracy:** `scripts/calc_pillars.js` computes the pillars, luck pillar direction, start age and sequence. The element counts and the interpretation are the language model's work. See the project README for the conventions, limitations and disclaimer.
 
 ## Required inputs
 
@@ -30,7 +30,20 @@ If any input is missing, ask for it before proceeding. Do not guess.
 
 ## Step 1 — Calculate the Four Pillars
 
-Before running the script, compute the pillars manually and verify them. Use the local timezone for the birth location.
+Run the calculator. Do not count days or work out pillars by hand:
+
+```bash
+node scripts/calc_pillars.js --dob "01 Jan 2000" --tob "0800" --sex "Male" --tz "Asia/Singapore"
+```
+
+- Resolve the path against this skill's folder. No packages are needed.
+- `--tz` is the IANA time zone of the birth location (historical offsets are handled). Use `--utc-offset "+08:00"` if you only know the offset.
+- Copy `pillars` into the report data unchanged. Take `stem` and `polarity` from `dayMaster`, then add the archetype and summary yourself.
+- Build the `luckPillars` rows from `luck.pillars` and `luck.startAge`.
+- Tell the user about anything in `warnings`.
+- If Node.js is unavailable, stop and say so. Do not estimate the chart.
+
+The rules below explain the calculator's output. Use them to show the working, not to recompute it.
 
 ### Hour branches (Chinese double-hour system)
 | Time | Branch | Animal |
@@ -53,6 +66,8 @@ Year stem = (year - 4) mod 10 → 0=Jia,1=Yi,2=Bing,3=Ding,4=Wu,5=Ji,6=Geng,7=Xi
 
 Year branch = (year - 4) mod 12 → 0=Zi,1=Chou,2=Yin,3=Mao,4=Chen,5=Si,6=Wu,7=Wei,8=Shen,9=You,10=Xu,11=Hai
 
+The year changes at Li Chun (~4 Feb), not on 1 January. A birth before Li Chun uses the previous year.
+
 ### Month pillar (solar months, approximate start dates)
 | Month | Start | Branch | Animal |
 |-------|-------|--------|--------|
@@ -69,31 +84,36 @@ Year branch = (year - 4) mod 12 → 0=Zi,1=Chou,2=Yin,3=Mao,4=Chen,5=Si,6=Wu,7=W
 | Month 11 | ~7 Dec | 子 Zi | Rat |
 | Month 12 | ~6 Jan | 丑 Chou | Ox |
 
-Month stem = determined by year stem and month number (use standard BaZi month stem table).
+Month stem index = ((year stem index mod 5) × 2 + 2 + month number - 1) mod 10. The calculator uses the actual solar term moment, not the approximate dates above.
 
 ### Day pillar
-Use the standard BaZi day pillar calculation. Day stem and branch cycle through 60 combinations (Jiazi cycle). Reference known anchor dates to calculate forward/backward.
+Sexagenary index = (JDN - 11) mod 60, where JDN is the Julian Day Number of the civil date and 0 = Jia Zi (甲子).
 
-Known anchor: 1 Jan 2000 = Jia Chen (甲辰). Count days from anchor mod 60.
+Stem index = index mod 10
+Branch index = index mod 12
 
-Stem index = (days_from_anchor mod 10 + 10) mod 10
-Branch index = (days_from_anchor mod 12 + 12) mod 12
+Anchors: 1 Jan 2000 (JDN 2451545) = Wu Wu (戊午), index 54. 1 Oct 1949 = Jia Zi (甲子), index 0.
 
 ### Hour stem
-Hour stem is determined by Day stem × Hour branch (use standard BaZi hour stem table).
-Day stem Jia/Ji → Hour Zi = Jia, Chou = Yi, Yin = Bing, Mao = Ding, Chen = Wu, Si = Ji, Wu = Geng, Wei = Xin, Shen = Ren, You = Gui...
-(Continue pattern: day stem determines the starting hour stem for Zi hour, then proceed sequentially.)
+Hour stem index = ((day stem index mod 5) × 2 + hour branch index) mod 10.
+Example: day stem Jia/Ji → Hour Zi = Jia, Chou = Yi, Yin = Bing, and so on.
+
+For 23:00–23:59 the day pillar stays on the civil date and the hour stem uses the next day's stem.
 
 ### Luck pillar direction
-- Male + Yang day stem → Forward (順)
-- Male + Yin day stem → Backward (逆)
-- Female + Yang day stem → Backward (逆)
-- Female + Yin day stem → Forward (順)
+Direction depends on the polarity of the YEAR stem and sex, never the day stem.
+
+- Male + Yang year stem → Forward (順)
+- Male + Yin year stem → Backward (逆)
+- Female + Yang year stem → Backward (逆)
+- Female + Yin year stem → Forward (順)
 
 Yang stems: Jia, Bing, Wu, Geng, Ren
 Yin stems: Yi, Ding, Ji, Xin, Gui
 
-Luck pillar start age ≈ days from birth to next/previous solar term ÷ 3
+The first luck pillar is the one after (forward) or before (backward) the month pillar.
+
+Luck pillar start age = days from birth to the next (forward) or previous (backward) month-starting solar term ÷ 3
 
 ## Step 2 — Derive the reading content
 
@@ -132,7 +152,7 @@ Assess whether the Day Master is Strong or Weak based on:
 Adjust star mappings based on the actual Day Master element using standard BaZi five-element relationships (Day Master produces → Output; Output produces → Wealth; Wealth controls → Officer; Officer controls → Day Master → Resource controls Officer's target = Day Master's resource).
 
 ### Luck pillars (7 pillars covering ages 1–70+)
-Calculate each 10-year pillar stem and branch. Identify current pillar based on subject's age. For the current pillar provide a detailed interpretation. For the next pillar, provide a preview.
+Use the sequence and ages from the calculator. Identify current pillar based on subject's age. For the current pillar provide a detailed interpretation. For the next pillar, provide a preview.
 
 ### Annual outlook
 Cover the next 3 years from the current year. For each year: identify the year stem and branch, derive the element, and interpret interactions with the natal chart across career, wealth, relationships, and health.
@@ -199,7 +219,7 @@ Then call `present_files` with the output path (or otherwise return the file to 
 
 ## Quality standards
 
-- Never invent pillar calculations — show your working in the derivation step
+- Never invent pillar calculations: use the calculator output and show its working in the derivation step
 - Interpretations must be grounded in BaZi principles (five element relationships, star types, branch hidden stems)
 - Tone: direct, insightful, occasionally poetic — not generic horoscope language
 - The closing reflection must be personalised to the specific Day Master archetype
